@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A little letter for you ♡</title>
+
+  <!-- Font chữ cute -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #a9ddf7;
+      --pink: #ffd8e6;
+      --paper: #fffdf8;
+      --ink: #586b7c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Nunito", sans-serif;
+
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255,255,255,.85), transparent 27%),
+        radial-gradient(circle at 88% 82%, rgba(255,235,243,.9), transparent 30%),
+        linear-gradient(135deg, #a9ddf7 0%, #d9effb 48%, #ffdfeb 100%);
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      z-index: 0;
+      color: rgba(255,255,255,.55);
+      font-size: 90px;
+      pointer-events: none;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    body::before {
+      content: "♡";
+      left: 5%;
+      top: 12%;
+    }
+
+    body::after {
+      content: "♡";
+      right: 7%;
+      bottom: 9%;
+      animation-delay: -3s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+      }
+      50% {
+        transform: translateY(-18px) rotate(10deg);
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 30px 15px;
+    }
+
+    .container {
+      width: min(100%, 720px);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #6d9fbc;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #568eaf;
+      font: 700 clamp(42px, 8vw, 62px)/1.1 "Dancing Script", cursive;
+    }
+
+    .subtitle {
+      margin: 12px 0 32px;
+      color: #718da2;
+      font-size: 15px;
+    }
+
+    /* PHONG BÌ TỰ TẠO BẰNG HTML + CSS */
+
+    .envelope-button {
+      display: block;
+      width: min(330px, 82vw);
+      height: 235px;
+      margin: 0 auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      perspective: 1000px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      margin-top: 30px;
+      filter: drop-shadow(0 18px 18px rgba(70, 126, 157, .2));
+      transition: transform .35s ease;
+    }
+
+    .envelope-button:hover .envelope {
+      transform: translateY(-7px) rotate(-1deg);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border: 2px solid #e8b6c8;
+      border-radius: 12px;
+      background: #fff0f5;
+    }
+
+    .envelope-back::before,
+    .envelope-back::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      width: 0;
+      height: 0;
+      border-top: 96px solid transparent;
+    }
+
+    .envelope-back::before {
+      left: -2px;
+      border-left: 164px solid #f7c7d8;
+    }
+
+    .envelope-back::after {
+      right: -2px;
+      border-right: 164px solid #f4bfd2;
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .envelope-front::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-left: 165px solid #ffe0e9;
+      border-top: 96px solid transparent;
+      border-bottom: 94px solid transparent;
+    }
+
+    .envelope-front::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-right: 165px solid #ffdae6;
+      border-top: 96px solid transparent;
+      border-bottom: 94px solid transparent;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 165px solid transparent;
+      border-right: 165px solid transparent;
+      border-top: 112px solid #f5b9ce;
+      transform-origin: top center;
+      transform: rotateX(0);
+      transition: transform .85s cubic-bezier(.2,.75,.25,1);
+      filter: drop-shadow(0 3px 2px rgba(184, 115, 145, .12));
+    }
+
+    .heart-seal {
+      position: absolute;
+      z-index: 7;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      color: #e987aa;
+      font-size: 48px;
+      line-height: 1;
+      text-shadow: 0 3px 5px rgba(170, 90, 125, .12);
+      transition: opacity .25s, transform .4s;
+    }
+
+    .letter-peek {
+      position: absolute;
+      z-index: 2;
+      left: 8%;
+      bottom: 8px;
+      width: 84%;
+      height: 150px;
+      padding: 18px 12px;
+      border: 1px solid #f4d9e2;
+      border-radius: 8px 8px 3px 3px;
+      background: #fffdf8;
+      color: #e39ab4;
+      font: 700 23px "Dancing Script", cursive;
+      box-shadow: 0 2px 8px rgba(120, 100, 110, .1);
+      transition: transform 1s cubic-bezier(.18,.8,.25,1);
+    }
+
+    .letter-peek span {
+      display: block;
+      margin-top: 8px;
+      color: #a8cfe2;
+      font: 12px "Nunito", sans-serif;
+    }
+
+    /* HOẠT ẢNH MỞ PHONG BÌ */
+
+    .envelope-button.opening .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-button.opening .heart-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.4);
+    }
+
+    .envelope-button.opening .letter-peek {
+      transform: translateY(-118px);
+    }
+
+    .tap-hint {
+      margin: 2px 0 0;
+      color: #628ca8;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .tap-hint span {
+      color: #e58eae;
+    }
+
+    /* TỜ THƯ */
+
+    .letter-area {
+      display: none;
+      width: min(100%, 650px);
+      margin: 0 auto;
+      perspective: 1200px;
+    }
+
+    .letter-area.visible {
+      display: block;
+      animation: showLetter .8s ease both;
+    }
+
+    @keyframes showLetter {
+      from {
+        opacity: 0;
+        transform: translateY(35px) scale(.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .paper {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(18px, 4vw, 34px);
+      border: 1px solid #f1dce3;
+      border-radius: 9px 9px 18px 18px;
+      background: var(--paper);
+      box-shadow: 0 22px 55px rgba(74, 119, 148, .22);
+      text-align: left;
+    }
+
+    .paper::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      opacity: .35;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        transparent 0 31px,
+        #dcecf2 32px
+      );
+    }
+
+    .paper-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ẢNH NGƯỜI YÊU */
+
+    .photo-frame {
+      width: min(230px, 70%);
+      margin: 0 auto 22px;
+      padding: 8px 8px 22px;
+      background: #fff;
+      box-shadow: 0 5px 16px rgba(80, 100, 120, .16);
+      transform: rotate(-1.5deg);
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    .photo-caption {
+      margin-top: 6px;
+      color: #d88ca9;
+      text-align: center;
+      font: 19px "Dancing Script", cursive;
+    }
+
+    .letter-title {
+      margin: 4px 0 16px;
+      color: #df8eac;
+      text-align: center;
+      font: 700 32px "Dancing Script", cursive;
+    }
+
+    .letter-text {
+      min-height: 220px;
+      color: var(--ink);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: 21px/1.75 "Patrick Hand", cursive;
+      letter-spacing: .15px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      margin-left: 2px;
+      background: #e89ab5;
+      vertical-align: -3px;
+      animation: blink .8s steps(2) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .end-note {
+      display: none;
+      margin-top: 12px;
+      color: #dc91ad;
+      text-align: right;
+      font: 26px "Dancing Script", cursive;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .action {
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 5px 15px rgba(92,137,163,.12);
+      color: #577f99;
+      cursor: pointer;
+      font: 800 13px "Nunito", sans-serif;
+      transition: transform .2s, background .2s;
+    }
+
+    .action:hover {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    .tiny-footer {
+      margin-top: 25px;
+      color: rgba(75,125,155,.8);
+      font-size: 12px;
+    }
+
+    /* TRÁI TIM RƠI */
+
+    .falling-heart {
+      position: fixed;
+      z-index: 10;
+      top: -30px;
+      pointer-events: none;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(260deg);
+        opacity: 0;
+      }
+    }
+
+    /* GIAO DIỆN ĐIỆN THOẠI */
+
+    @media (max-width: 520px) {
+      .envelope-button {
+        height: 210px;
+      }
+
+      .envelope {
+        transform: scale(.9);
+        transform-origin: top center;
+      }
+
+      .paper {
+        padding: 18px 16px 22px;
+      }
+
+      .photo-frame {
+        width: min(190px, 68%);
+      }
+
+      .letter-text {
+        font-size: 19px;
+        line-height: 1.65;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+    <section class="container">
+
+      <p class="eyebrow">a tiny surprise for you</p>
+
+      <h1>You've got mail! ♡</h1>
+
+      <p class="subtitle" id="subtitle">
+        Một chiếc thư nhỏ xíu dành riêng cho em
+      </p>
+
+      <!-- MÀN HÌNH PHONG BÌ -->
+
+      <section id="envelopeScreen">
+
+        <button
+          class="envelope-button"
+          id="openEnvelope"
+          aria-label="Mở bức thư"
+        >
+
+          <div class="envelope">
+
+            <div class="letter-peek">
+              A little letter
+              <span>just for you ♡</span>
+            </div>
+
+            <div class="envelope-back"></div>
+
+            <div class="envelope-front"></div>
+
+            <div class="envelope-flap"></div>
+
+            <div class="heart-seal">♥</div>
+
+          </div>
+
+        </button>
+
+        <p class="tap-hint">
+          Hi babe, you have got a new email <span>♡</span>
+        </p>
+
+        <p class="tiny-footer">
+          tap the letter to open it ✿
+        </p>
+
+      </section>
+
+      <!-- NỘI DUNG BỨC THƯ -->
+
+      <section class="letter-area" id="letterArea" aria-live="polite">
+
+        <article class="paper">
+
+          <div class="paper-content">
+
+            <div class="photo-frame">
+
+              <!-- Ảnh riêng cmn.png -->
+
+              <img src="cmn.png" alt="Bức ảnh dễ thương">
+
+              <div class="photo-caption">
+                my favorite person ♡
+              </div>
+
+            </div>
+
+            <h2 class="letter-title">
+              A letter for you
+            </h2>
+
+            <div class="letter-text">
+              <span id="typedText"></span>
+              <span class="cursor" id="cursor"></span>
+            </div>
+
+            <div class="end-note" id="endNote">
+              with all my love ♡
+            </div>
+
+          </div>
+
+        </article>
+
+        <div class="buttons">
+
+          <button class="action" id="replay">
+            Đọc lại từ đầu ↻
+          </button>
+
+          <button class="action" id="closeLetter">
+            Gấp thư lại ✉
+          </button>
+
+        </div>
+
+      </section>
+
+    </section>
+  </main>
+
+  <script>
+
+    // NỘI DUNG BỨC THƯ
+
+    const message = `From Min Ngoc Cao,
+
+Đã 3 tháng rùi ha, nhanh thiệt là nhanh lun. Anh muốn nói với em là cảm ơn em rứt nhiều vì đã xuất hiện và đồng hành cùng anh trong quãng thời gian qua, anh biết là nhiều khi em cũng áp lực lắm, chắc em cũng lo sợ bị oánh giá nên chưa dám sống là chính bản thân mình. Thực ra nhiều khi anh cũng bận này nọ, nên có thể anh chưa lắng nghe được hết các câu chuyện của em. Nhưng mà này, anh vẫn sẽ luôn hướng về phía em, anh tin rằng nếu cả hai cùng hướng về phía nhau và cùng đồng hành với nhau, thì cả hai sẽ vượt qua mọi khó khăn. Anh muốn quan tâm và chăm sóc em nhiều hơn thay vì chỉ đi date, anh muốn lo cho sức khỏe và tương lai của em nữa, nên là... chặng đường phía trước còn khá dài, mình hãy cùng nhau vượt qua nhen. Anh rất vui vì thấy em được sống là chính mình.
+Hạnh phúc của em là hạnh phúc của anh, yêu emm!
+
+Your love,
+nac`;
+
+
+    // LẤY CÁC PHẦN TỬ HTML
+
+    const envelopeScreen =
+      document.getElementById("envelopeScreen");
+
+    const openButton =
+      document.getElementById("openEnvelope");
+
+    const letterArea =
+      document.getElementById("letterArea");
+
+    const typedText =
+      document.getElementById("typedText");
+
+    const cursor =
+      document.getElementById("cursor");
+
+    const endNote =
+      document.getElementById("endNote");
+
+    const subtitle =
+      document.getElementById("subtitle");
+
+
+    let typingTimer = null;
+
+    let currentIndex = 0;
+
+
+    // HIỆU ỨNG CHẠY TỪNG CHỮ
+
+    function typeLetter() {
+
+      clearTimeout(typingTimer);
+
+      currentIndex = 0;
+
+      typedText.textContent = "";
+
+      cursor.style.display = "inline-block";
+
+      endNote.style.display = "none";
+
+
+      function writeNextCharacter() {
+
+        if (currentIndex < message.length) {
+
+          const character = message[currentIndex++];
+
+          typedText.textContent += character;
+
+
+          // Tốc độ chạy chữ
+
+          let delay = 42;
+
+          // Dừng lâu hơn ở dấu câu
+
+          if (/[.,!?…]/.test(character)) {
+            delay = 260;
+          }
+
+          // Dừng khi xuống dòng
+
+          if (character === "\n") {
+            delay = 420;
+          }
+
+          typingTimer = setTimeout(
+            writeNextCharacter,
+            delay
+          );
+
+        } else {
+
+          cursor.style.display = "none";
+
+          endNote.style.display = "block";
+
+          makeHearts();
+
+        }
+
+      }
+
+      writeNextCharacter();
+
+    }
+
+
+    // MỞ PHONG BÌ
+
+    function openLetter() {
+
+      openButton.classList.add("opening");
+
+      // Đợi hoạt ảnh mở phong bì
+
+      setTimeout(() => {
+
+        envelopeScreen.style.display = "none";
+
+        subtitle.textContent =
+          "Một lời nhắn nhỏ, mong em đọc thật vui ♡";
+
+        letterArea.classList.add("visible");
+
+        typeLetter();
+
+      }, 1050);
+
+    }
+
+
+    // ĐÓNG BỨC THƯ
+
+    function closeLetter() {
+
+      clearTimeout(typingTimer);
+
+      letterArea.classList.remove("visible");
+
+      letterArea.style.display = "none";
+
+      setTimeout(() => {
+
+        letterArea.style.display = "";
+
+        envelopeScreen.style.display = "block";
+
+        openButton.classList.remove("opening");
+
+        subtitle.textContent =
+          "Một chiếc thư nhỏ xíu dành riêng cho em";
+
+      }, 100);
+
+    }
+
+
+    // HIỆU ỨNG TRÁI TIM BAY
+
+    function makeHearts() {
+
+      const symbols = ["♡", "♥", "✿", "୨୧"];
+
+      for (let i = 0; i < 16; i++) {
+
+        const heart = document.createElement("span");
+
+        heart.className = "falling-heart";
+
+        heart.textContent =
+          symbols[Math.floor(Math.random() * symbols.length)];
+
+        heart.style.left =
+          Math.random() * 100 + "vw";
+
+        heart.style.color =
+          Math.random() > .5 ? "#ee9fbd" : "#83c6e8";
+
+        heart.style.fontSize =
+          (15 + Math.random() * 13) + "px";
+
+        heart.style.animationDelay =
+          (Math.random() * .8) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+
+      }
+
+    }
+
+
+    // GẮN SỰ KIỆN CHO CÁC NÚT
+
+    openButton.addEventListener(
+      "click",
+      openLetter
+    );
+
+    document.getElementById("replay")
+      .addEventListener("click", typeLetter);
+
+    document.getElementById("closeLetter")
+      .addEventListener("click", closeLetter);
+
+  </script>
+
+</body>
+</html>
